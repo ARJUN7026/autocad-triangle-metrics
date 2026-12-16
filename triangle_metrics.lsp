@@ -1,0 +1,15 @@
+;; Triangle area by determinant and perimeter by side lengths.
+(defun c:TRICALC (/ a b c ab bc ca area perim)
+  (setq a (getpoint "\nTriangle vertex A: "))
+  (if a (setq b (getpoint a "\nTriangle vertex B: ")))
+  (if b (setq c (getpoint b "\nTriangle vertex C: ")))
+  (if (and a b c)
+    (progn
+      (setq ab (distance a b) bc (distance b c) ca (distance c a))
+      (setq area (/ (abs (- (* (- (car b) (car a)) (- (cadr c) (cadr a)))
+                            (* (- (cadr b) (cadr a)) (- (car c) (car a))))) 2.0))
+      (setq perim (+ ab bc ca))
+      (princ (strcat "\nArea=" (rtos area 2 3) " Perimeter=" (rtos perim 2 3)))
+      (command "_.PLINE" a b c "_C")
+    )) (princ))
+(princ "\nLoaded TRICALC. Type TRICALC to calculate and draw.") (princ)
